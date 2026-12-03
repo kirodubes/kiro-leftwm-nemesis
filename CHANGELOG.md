@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-leftwm-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `7275045`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, leftwm started on its upstream defaults, without Kiro's config.
+
+### Technical Details
+- its own session entry "Kiro LeftWM" (`usr/share/xsessions/kiro-leftwm.desktop` → `usr/bin/kiro-leftwm-session`)
+  seeds `.config/leftwm` with `kiro-seed-config`, exports `DESKTOP_SESSION=leftwm` and runs `leftwm`; the upstream
+  entry is hidden (`kiro-leftwm-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides
+  on removal). The recipe depends on what the session needs to start, instead of leaving it to ATT's install list.
+
+### Files Modified
+- `usr/bin/kiro-leftwm-session`
+- `usr/bin/kiro-leftwm-hide-upstream-session`
+- `usr/share/xsessions/kiro-leftwm.desktop`
+- `usr/share/libalpm/hooks/kiro-leftwm-hide-upstream-session.hook`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.11.28
 
 ### Removed unused Starship config
