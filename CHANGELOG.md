@@ -9,6 +9,8 @@
 - Font clean-up: the `FontAwesome` font slot pointed at a font that no longer exists (Arch now ships Font
   Awesome 7); it now loads Font Awesome 7 Free Solid.
 - `pavolume.sh` (volume module, not on the default bars) works on PipeWire: `pactl` instead of `pacmd`.
+- Login screen: the session is now called "Kiro Leftwm" (was "Kiro LeftWM"), so every Kiro tiling WM reads "Kiro <Name>"
+  with one capitalisation rule in the SDDM list.
 
 ### Technical Details
 - Nerd Fonts v3 moved Material Design icons from U+F500–U+FD46 to U+F0001+: U+F924 → U+F0425 (power, kiro
@@ -21,6 +23,8 @@
 - Left as is: polybar 3.7 deprecation notices (`content` → `format`, `tray-*` → tray module); they're warnings
   only, and the tray move is a bigger change.
 - Tested on picard (kiro-leftwm session): no errors, power icon visible, pavolume prints 40%.
+- `usr/share/xsessions/kiro-leftwm.desktop`: only the `Name=` line changed; the file name stays,
+  so SDDM's remembered last session still matches.
 
 ### Files Modified
 - `etc/skel/.config/leftwm/themes/kiro/polybar/polybartop.config`
@@ -29,6 +33,7 @@
 - `etc/skel/.config/leftwm/themes/kiro/scripts/pavolume.sh`
 - `etc/skel/.config/leftwm/themes/candy/polybar/config.ini`
 - `CHANGELOG.md`
+- `usr/share/xsessions/kiro-leftwm.desktop`
 
 ## 2026.12.03
 
