@@ -1,5 +1,35 @@
 # CHANGELOG
 
+## 2026.12.04
+
+### What Changed
+- Bottom bar: the power-menu icon shows again (it was blank). It used an old Nerd Font v2 codepoint that the
+  current Nerd Font no longer has; the Discord and system-menu icons used the same old range.
+- polybar's three config errors are gone; the bars look the same as before.
+- Font clean-up: the `FontAwesome` font slot pointed at a font that no longer exists (Arch now ships Font
+  Awesome 7); it now loads Font Awesome 7 Free Solid.
+- `pavolume.sh` (volume module, not on the default bars) works on PipeWire: `pactl` instead of `pacmd`.
+
+### Technical Details
+- Nerd Fonts v3 moved Material Design icons from U+F500–U+FD46 to U+F0001+: U+F924 → U+F0425 (power, kiro
+  `powermenu` + `sysmenu`, candy `sysmenu`), U+FC72 → U+F066F (discord). A plain `fc-list :charset=` check
+  misses these: U+F900–U+FAFF is also the CJK Compatibility block, so a CJK font "covers" U+F924 as 襤.
+- `content-padding = 1%` (3 modules) and `${color.amber}` (undefined) were rejected by polybar, which fell back
+  to 0 and the foreground colour. Those fallbacks are now written out, so nothing changes visually.
+- `font-2` in polybartop/polybarbottom: `"Font Awesome 7 Free:style=Solid:size=10;0"` (renamed in place, no
+  index shift). `scripts/pavolume.sh` = kiro-polybar's fixed copy.
+- Left as is: polybar 3.7 deprecation notices (`content` → `format`, `tray-*` → tray module); they're warnings
+  only, and the tray move is a bigger change.
+- Tested on picard (kiro-leftwm session): no errors, power icon visible, pavolume prints 40%.
+
+### Files Modified
+- `etc/skel/.config/leftwm/themes/kiro/polybar/polybartop.config`
+- `etc/skel/.config/leftwm/themes/kiro/polybar/polybarbottom.config`
+- `etc/skel/.config/leftwm/themes/kiro/polybar/modules.ini`
+- `etc/skel/.config/leftwm/themes/kiro/scripts/pavolume.sh`
+- `etc/skel/.config/leftwm/themes/candy/polybar/config.ini`
+- `CHANGELOG.md`
+
 ## 2026.12.03
 
 ### What Changed
