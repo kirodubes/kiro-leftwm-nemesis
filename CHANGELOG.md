@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026.12.05
+
+### What Changed
+- **Super+2 works on the first login with a Belgian keyboard.** The AZERTY rewrite of the tag keys in `config.ron` came after leftwm had read the file, so the number keys only worked from the second login.
+- **Super+Shift+R (reload) no longer stacks bars for a second user.** The theme's `down` link was one file in `/tmp` for everyone; it belonged to the first user, so for the next user the old polybars were never closed and every reload added two more.
+
+### Technical Details
+- `themes/{kiro,candy}/up`: the `down` link is `${XDG_RUNTIME_DIR:-/tmp}/leftwm-theme-down` (per user). An md5sum of `config.ron` before and after `set-keyboard-layout.sh`; when it changed, `leftwm command SoftReload` and `exit 0`. The reload runs `up` again, which then finds nothing to change.
+- Tested on picard as the second user (newuser after olduser): `config.ron` converted, Super+é switches to tag 2 on the first login, 2 polybars after two reloads.
+
+### Files Modified
+- `etc/skel/.config/leftwm/themes/kiro/up`, `etc/skel/.config/leftwm/themes/candy/up`
+
 ## 2026.12.04
 
 ### What Changed
