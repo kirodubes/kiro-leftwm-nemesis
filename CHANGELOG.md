@@ -10,6 +10,18 @@
 
 **Files Modified.** `etc/skel/.config/leftwm/sxhkd/sxhkdrc`, `etc/skel/.config/leftwm/keybindings.txt`, `CHANGELOG.md`
 
+### Volume tray: volctl instead of volumeicon
+
+**What Changed.** The theme `up` scripts started `volumeicon`, which nothing installs (riker test, 2026-12-06), so
+there was no volume icon. They now start volctl (Kiro's own volctl-kiro), with snixembed first; volumeicon is out
+(Erik, 2026-12-06). ATT and the ISO already install `volctl` for leftwm.
+
+**Technical Details.** volctl 1.x is SNI-only and the polybar tray is XEmbed, so `snixembed --fork` runs first
+(guarded), the block chadwm/ohmychadwm/dusk/qtile use. `down` kills `volctl` instead of `volumeicon`, so a theme
+reload restarts it once; snixembed keeps running and its guard stops a second copy.
+
+**Files Modified.** `etc/skel/.config/leftwm/themes/{kiro,candy}/up`, `etc/skel/.config/leftwm/themes/{kiro,candy}/down`, `CHANGELOG.md`
+
 ## 2026.12.05
 
 ### What Changed

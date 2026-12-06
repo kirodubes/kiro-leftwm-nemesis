@@ -5,7 +5,7 @@ export SCRIPTPATH="$( cd "$(dirname "$0")" ; pwd -P )"
 
 # run() — start a program only if it is not already running. The theme `up`
 # script re-runs on every theme reload, and `down` only kills polybar /
-# fastcompmgr / dunst / volumeicon — so this guard stops the other tray applets
+# fastcompmgr / dunst / volctl — so this guard stops the other tray applets
 # from stacking up duplicates on reload.
 run() {
   if ! pgrep -x "$(basename "$1" | head -c 15)" >/dev/null; then
@@ -74,7 +74,11 @@ run numlockx on
 run blueberry-tray
 run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 run /usr/lib/xfce4/notifyd/xfce4-notifyd
-run volumeicon
+# volctl 1.x only offers a StatusNotifierItem icon; the polybar tray is XEmbed.
+# snixembed bridges the two. --fork returns once it owns the watcher name, so
+# volctl finds it at start-up.
+command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
+run volctl
 run xfce4-clipman
 
 #mainbar
