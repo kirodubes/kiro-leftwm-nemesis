@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026.12.11
+
+### What Changed
+- Brightness keys use `brightnessctl -c backlight` instead of `xbacklight`, which no Kiro package installs; media keys need `playerctl`. The package recipe now depends on both.
+- Mirrored from kiro-leftwm (same change, same day).
+
+### Technical Details
+- `sxhkd/sxhkdrc`: XF86MonBrightnessUp/Down → `brightnessctl -c backlight set +10%` / `10%-`; keybindings.txt names brightnessctl. Recipe: `playerctl`, `brightnessctl` added to depends. Same fix as kiro-awesome (23f0793).
+
+### Files Modified
+- `etc/skel/.config/leftwm/sxhkd/sxhkdrc`, `etc/skel/.config/leftwm/keybindings.txt`
+
 ## 2026.12.10
 
 ### What Changed
